@@ -895,6 +895,14 @@ local function setCustomLevel(nextLevel)
 end
 
 local function updateCustomWantedLevel()
+    if LocalPlayer.state.pvpWantedSearchEscaped then
+        threatPoints = 0
+        wantedZeroAt = now()
+        forcedWantedHold = false
+        setCustomLevel(0)
+        return
+    end
+
     local stars = GetPlayerWantedLevel(cache.playerId)
     local shooting = IsPedShooting(cache.ped)
     -- Stars we forced for +Fahndung hold do not count as fresh engagement.
@@ -930,7 +938,9 @@ local function updateCustomWantedLevel()
 
     setCustomLevel(nextLevel)
 
-    if Config.BonusHoldNativeStars and nextLevel >= 6 then
+    if LocalPlayer.state.pvpStoreRobberyHold then
+        forcedWantedHold = false
+    elseif Config.BonusHoldNativeStars and nextLevel >= 6 then
         applyNativeWantedStars(Config.MaxNativeStars)
         forcedWantedHold = true
     else
