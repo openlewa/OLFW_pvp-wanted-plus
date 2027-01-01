@@ -2,6 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 
 name 'pvp-wanted-plus'
+author 'openlewa'
 description 'Extended wanted escalation system up to level 10'
 version '1.1.0'
 
